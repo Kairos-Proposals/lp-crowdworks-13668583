@@ -1,0 +1,618 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kairos ご提案 | ㈱エスポワール内山様 電力販売サイト制作</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Noto+Sans+JP:wght@300;400;500;700;900&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg-deep: #0A1020;
+    --bg-panel: #111A2E;
+    --bg-panel2: #16233D;
+    --line-glow: #00D9FF;
+    --power-amber: #FFC327;
+    --text-main: #E7ECF5;
+    --text-sub: #8E9AB3;
+    --white: #ffffff;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:var(--bg-deep);
+    color:var(--text-main);
+    font-family:'Noto Sans JP', sans-serif;
+    font-weight:300;
+    line-height:1.8;
+    overflow-x:hidden;
+  }
+  h1,h2,h3,.en{
+    font-family:'Space Grotesk', sans-serif;
+  }
+  a{color:inherit;text-decoration:none;}
+  .wrap{
+    max-width:1100px;
+    margin:0 auto;
+    padding:0 24px;
+  }
+
+  /* ---------- 背景グリッド演出 ---------- */
+  .grid-overlay{
+    position:fixed;
+    inset:0;
+    background-image:
+      linear-gradient(rgba(0,217,255,0.04) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(0,217,255,0.04) 1px, transparent 1px);
+    background-size:48px 48px;
+    pointer-events:none;
+    z-index:0;
+  }
+
+  /* ---------- HERO ---------- */
+  .hero{
+    position:relative;
+    min-height:100vh;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    padding:120px 24px 80px;
+    overflow:hidden;
+  }
+  .volt-field{
+    position:absolute;
+    top:-20%;
+    right:-15%;
+    width:800px;
+    height:800px;
+    border-radius:50%;
+    background:radial-gradient(circle at 30% 30%, rgba(0,217,255,0.18), transparent 60%);
+    filter:blur(10px);
+    z-index:0;
+  }
+  .volt-field.b{
+    top:auto;
+    bottom:-25%;
+    left:-20%;
+    right:auto;
+    background:radial-gradient(circle at 60% 60%, rgba(255,195,39,0.12), transparent 60%);
+  }
+  .circuit-line{
+    position:absolute;
+    z-index:0;
+    opacity:0.5;
+  }
+  .circuit-line svg{display:block;}
+
+  .hero-inner{
+    position:relative;
+    z-index:2;
+    text-align:center;
+    max-width:880px;
+  }
+  .badge{
+    display:inline-flex;
+    align-items:center;
+    gap:10px;
+    font-size:12px;
+    letter-spacing:0.2em;
+    color:var(--line-glow);
+    border:1px solid rgba(0,217,255,0.4);
+    padding:8px 18px;
+    border-radius:999px;
+    margin-bottom:36px;
+    background:rgba(0,217,255,0.05);
+  }
+  .badge::before{
+    content:"";
+    width:7px;height:7px;border-radius:50%;
+    background:var(--line-glow);
+    box-shadow:0 0 10px 2px rgba(0,217,255,0.8);
+  }
+  .hero h1{
+    font-size:clamp(2.2rem, 5.5vw, 4.2rem);
+    font-weight:700;
+    line-height:1.3;
+    letter-spacing:0.01em;
+    margin-bottom:28px;
+  }
+  .hero h1 .accent{
+    color:var(--power-amber);
+    position:relative;
+  }
+  .hero p.lead{
+    font-size:clamp(0.95rem, 1.6vw, 1.15rem);
+    color:var(--text-sub);
+    font-weight:300;
+    max-width:600px;
+    margin:0 auto 44px;
+  }
+  .hero-meta{
+    display:flex;
+    flex-wrap:wrap;
+    justify-content:center;
+    gap:14px;
+    font-size:13px;
+    color:var(--text-sub);
+  }
+  .hero-meta span{
+    border:1px solid rgba(255,255,255,0.12);
+    padding:8px 16px;
+    border-radius:4px;
+    background:rgba(255,255,255,0.02);
+  }
+
+  .scroll-cue{
+    position:absolute;
+    bottom:36px;
+    left:50%;
+    transform:translateX(-50%);
+    font-size:11px;
+    letter-spacing:0.3em;
+    color:var(--text-sub);
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    gap:10px;
+    z-index:2;
+  }
+  .scroll-cue .bar{
+    width:1px;height:40px;
+    background:linear-gradient(var(--line-glow), transparent);
+  }
+
+  /* ---------- SECTION COMMON ---------- */
+  section{
+    position:relative;
+    z-index:1;
+    padding:110px 0;
+  }
+  .sec-tag{
+    font-size:12px;
+    letter-spacing:0.3em;
+    color:var(--line-glow);
+    margin-bottom:18px;
+    display:block;
+  }
+  .sec-title{
+    font-size:clamp(1.6rem, 3.5vw, 2.4rem);
+    font-weight:700;
+    margin-bottom:20px;
+    line-height:1.5;
+  }
+  .sec-desc{
+    color:var(--text-sub);
+    max-width:640px;
+    font-size:15px;
+  }
+  .sec-head{
+    margin-bottom:60px;
+  }
+
+  /* ---------- UNDERSTANDING ---------- */
+  .understand{
+    background:linear-gradient(180deg, transparent, rgba(255,255,255,0.015) 10%, rgba(255,255,255,0.015) 90%, transparent);
+  }
+  .understand-grid{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:40px;
+  }
+  .u-card{
+    background:var(--bg-panel);
+    border:1px solid rgba(255,255,255,0.06);
+    border-radius:8px;
+    padding:36px;
+    position:relative;
+  }
+  .u-card::before{
+    content:attr(data-num);
+    position:absolute;
+    top:20px;
+    right:24px;
+    font-family:'Space Grotesk';
+    font-size:13px;
+    color:rgba(255,255,255,0.15);
+    letter-spacing:0.1em;
+  }
+  .u-card h3{
+    font-size:1.05rem;
+    font-weight:500;
+    margin-bottom:14px;
+    color:var(--white);
+  }
+  .u-card p{
+    font-size:14px;
+    color:var(--text-sub);
+  }
+  .u-quote{
+    margin-top:50px;
+    padding:36px 40px;
+    border-left:2px solid var(--power-amber);
+    background:rgba(255,195,39,0.04);
+    font-size:15px;
+    color:var(--text-main);
+  }
+  .u-quote strong{
+    color:var(--power-amber);
+    font-weight:500;
+  }
+
+  /* ---------- VALUE CARDS ---------- */
+  .value-grid{
+    display:grid;
+    grid-template-columns:repeat(3, 1fr);
+    gap:28px;
+  }
+  .v-card{
+    background:linear-gradient(160deg, var(--bg-panel2), var(--bg-panel));
+    border:1px solid rgba(255,255,255,0.07);
+    border-radius:10px;
+    padding:36px 30px;
+    transition:transform 0.3s ease, border-color 0.3s ease;
+  }
+  .v-card:hover{
+    transform:translateY(-6px);
+    border-color:rgba(0,217,255,0.4);
+  }
+  .v-num{
+    font-family:'Space Grotesk';
+    font-size:13px;
+    color:var(--line-glow);
+    letter-spacing:0.15em;
+    margin-bottom:22px;
+    display:block;
+  }
+  .v-icon{
+    width:44px;height:44px;
+    margin-bottom:22px;
+    position:relative;
+  }
+  .v-icon span{
+    position:absolute;
+    display:block;
+    background:var(--power-amber);
+  }
+  .v-card h3{
+    font-size:1.1rem;
+    font-weight:500;
+    margin-bottom:14px;
+    color:var(--white);
+  }
+  .v-card p{
+    font-size:13.5px;
+    color:var(--text-sub);
+  }
+
+  /* icon shapes */
+  .icon-bolt span:nth-child(1){ width:3px; height:44px; left:20px; transform:skewX(-18deg); }
+  .icon-grid span{ width:8px; height:8px; border-radius:2px; }
+  .icon-grid span:nth-child(1){top:0;left:0;}
+  .icon-grid span:nth-child(2){top:0;right:0;background:var(--line-glow);}
+  .icon-grid span:nth-child(3){bottom:0;left:0;background:var(--line-glow);}
+  .icon-grid span:nth-child(4){bottom:0;right:0;}
+  .icon-line span{ height:2px; width:100%; top:50%; }
+  .icon-shield span:nth-child(1){ width:44px; height:44px; clip-path: polygon(50% 0%, 100% 20%, 100% 60%, 50% 100%, 0% 60%, 0% 20%); background:transparent; border:2px solid var(--power-amber); }
+  .icon-chart span{ width:7px; background:var(--line-glow); bottom:0; }
+  .icon-chart span:nth-child(1){ left:0; height:16px; }
+  .icon-chart span:nth-child(2){ left:13px; height:30px; background:var(--power-amber);}
+  .icon-chart span:nth-child(3){ left:26px; height:44px; }
+
+  /* ---------- PROCESS ---------- */
+  .process{
+    background:var(--bg-panel);
+  }
+  .timeline{
+    position:relative;
+    margin-top:60px;
+  }
+  .timeline::before{
+    content:"";
+    position:absolute;
+    left:24px;
+    top:0;
+    bottom:0;
+    width:1px;
+    background:linear-gradient(var(--line-glow), rgba(255,195,39,0.5));
+  }
+  .t-item{
+    position:relative;
+    padding-left:70px;
+    margin-bottom:52px;
+  }
+  .t-item:last-child{margin-bottom:0;}
+  .t-dot{
+    position:absolute;
+    left:12px;
+    top:2px;
+    width:26px;height:26px;
+    border-radius:50%;
+    background:var(--bg-panel);
+    border:2px solid var(--line-glow);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-family:'Space Grotesk';
+    font-size:11px;
+    color:var(--line-glow);
+  }
+  .t-item:nth-child(even) .t-dot{
+    border-color:var(--power-amber);
+    color:var(--power-amber);
+  }
+  .t-head{
+    display:flex;
+    align-items:baseline;
+    gap:16px;
+    margin-bottom:10px;
+    flex-wrap:wrap;
+  }
+  .t-head h3{
+    font-size:1.05rem;
+    font-weight:500;
+    color:var(--white);
+  }
+  .t-week{
+    font-family:'Space Grotesk';
+    font-size:12px;
+    color:var(--text-sub);
+    letter-spacing:0.1em;
+  }
+  .t-item p{
+    font-size:13.5px;
+    color:var(--text-sub);
+    max-width:560px;
+  }
+
+  /* ---------- CLOSING ---------- */
+  .closing{
+    text-align:center;
+    position:relative;
+  }
+  .closing-panel{
+    background:linear-gradient(135deg, rgba(0,217,255,0.08), rgba(255,195,39,0.05));
+    border:1px solid rgba(255,255,255,0.08);
+    border-radius:16px;
+    padding:70px 40px;
+    position:relative;
+    overflow:hidden;
+  }
+  .closing-panel::after{
+    content:"";
+    position:absolute;
+    width:300px;height:300px;
+    background:radial-gradient(circle, rgba(0,217,255,0.2), transparent 70%);
+    top:-100px;right:-100px;
+  }
+  .closing h2{
+    font-size:clamp(1.5rem,3.2vw,2.1rem);
+    font-weight:700;
+    margin-bottom:20px;
+    position:relative;
+  }
+  .closing p{
+    color:var(--text-sub);
+    max-width:520px;
+    margin:0 auto 40px;
+    font-size:14.5px;
+    position:relative;
+  }
+  .cta-btn{
+    display:inline-flex;
+    align-items:center;
+    gap:12px;
+    background:var(--power-amber);
+    color:#161008;
+    font-weight:700;
+    padding:18px 42px;
+    border-radius:4px;
+    font-size:15px;
+    letter-spacing:0.05em;
+    position:relative;
+    transition:transform 0.25s ease, box-shadow 0.25s ease;
+  }
+  .cta-btn:hover{
+    transform:translateY(-3px);
+    box-shadow:0 12px 30px rgba(255,195,39,0.25);
+  }
+  .closing-foot{
+    margin-top:50px;
+    font-size:12px;
+    color:var(--text-sub);
+    letter-spacing:0.05em;
+  }
+
+  footer{
+    text-align:center;
+    padding:40px 24px 60px;
+    font-size:12px;
+    color:rgba(255,255,255,0.25);
+    position:relative;
+    z-index:1;
+  }
+
+  /* ---------- RESPONSIVE ---------- */
+  @media (max-width:860px){
+    .understand-grid{grid-template-columns:1fr;}
+    .value-grid{grid-template-columns:1fr 1fr;}
+  }
+  @media (max-width:600px){
+    .value-grid{grid-template-columns:1fr;}
+    .hero{padding:140px 20px 80px;}
+    .u-card, .v-card{padding:28px 22px;}
+    .timeline::before{left:16px;}
+    .t-item{padding-left:54px;}
+    .t-dot{left:4px;width:22px;height:22px;font-size:10px;}
+    .closing-panel{padding:50px 22px;}
+  }
+</style>
+</head>
+<body>
+
+<div class="grid-overlay"></div>
+
+<!-- ================= HERO ================= -->
+<section class="hero">
+  <div class="volt-field"></div>
+  <div class="volt-field b"></div>
+  <div class="hero-inner">
+    <div class="badge">KAIROS PROPOSAL — FOR ESPOIR UCHIYAMA</div>
+    <h1>電気は、見えない。<br>だからこそ、信頼は<span class="accent">見える形</span>で。</h1>
+    <p class="lead">
+      ㈱エスポワール内山様の電力販売事業を、20〜50代のビジネスマンが"選ぶ理由"を持てるブランドへ。
+      Kairosより、WordPressによるサイト制作のご提案です。
+    </p>
+    <div class="hero-meta">
+      <span>Category 14 ｜ Web制作</span>
+      <span>予算 300,000〜400,000円</span>
+      <span>納期 2027.01.31</span>
+    </div>
+  </div>
+  <div class="scroll-cue">
+    <span>SCROLL</span>
+    <div class="bar"></div>
+  </div>
+</section>
+
+<!-- ================= UNDERSTANDING ================= -->
+<section class="understand">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="sec-tag">UNDERSTANDING</span>
+      <h2 class="sec-title">この案件、私たちはこう読み解いています。</h2>
+      <p class="sec-desc">
+        丸紅やENNETといった先行企業が示す「スタイリッシュで信頼感のある電力ブランド」。
+        その水準を、約20ページという情報設計の中でどう成立させるか。ここがこの案件の本質だと考えています。
+      </p>
+    </div>
+
+    <div class="understand-grid">
+      <div class="u-card" data-num="01">
+        <h3>素材ゼロからの立ち上げ</h3>
+        <p>ワイヤー・ラフ案・画像・文章、すべて「これから」。つまり本提案は単なる制作ではなく、電力事業を言語化し可視化する"編集作業"そのものです。</p>
+      </div>
+      <div class="u-card" data-num="02">
+        <h3>ロゴから一貫した世界観</h3>
+        <p>ロゴ制作も含まれるため、企業の第一印象を決める起点をKairosが担います。ここで作る視覚言語を、全20ページに一貫させる設計が必須です。</p>
+      </div>
+      <div class="u-card" data-num="03">
+        <h3>ターゲットは"比較する人"</h3>
+        <p>20〜50代ビジネスマンは、料金プランや供給実績を複数社で比較検討します。感覚ではなく、情報設計とUIの説得力で選ばれる必要があります。</p>
+      </div>
+      <div class="u-card" data-num="04">
+        <h3>既存インフラとの接続</h3>
+        <p>AWS Lightsailという既存環境がある以上、WordPress構築は"環境に合わせる"精度が問われます。SEOとレスポンシブも初期設計から織り込みます。</p>
+      </div>
+    </div>
+
+    <div class="u-quote">
+      <strong>私たちの見立て：</strong> この案件の成功条件は「デザインの美しさ」単体ではなく、素材のない状態から
+      ブランドの骨格（ロゴ・トーン・構成）を丁寧に作り、20ページという規模でも破綻しない情報設計を行えるかどうかです。
+    </div>
+  </div>
+</section>
+
+<!-- ================= VALUE ================= -->
+<section class="value">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="sec-tag">WHAT WE PROVIDE</span>
+      <h2 class="sec-title">Kairosが提供できる価値</h2>
+      <p class="sec-desc">単発の制作ではなく、電力ブランドとして機能し続けるサイトを設計・実装します。</p>
+    </div>
+
+    <div class="value-grid">
+      <div class="v-card">
+        <span class="v-num">VALUE / 01</span>
+        <div class="v-icon icon-bolt"><span></span></div>
+        <h3>ロゴ＆ブランド設計</h3>
+        <p>「電気を売る会社」ではなく「選ばれる電力ブランド」として、ロゴ・配色・トーンを一体で構築します。参考サイトの空気感を咀嚼し、独自性のある視覚言語に昇華します。</p>
+      </div>
+      <div class="v-card">
+        <span class="v-num">VALUE / 02</span>
+        <div class="v-icon icon-grid"><span></span><span></span><span></span><span></span></div>
+        <h3>20ページの情報設計</h3>
+        <p>サービス紹介・料金プラン・導入事例・会社情報など、素材がない状態からヒアリングを通じて構成案を策定。迷わせないサイト構造をゼロから設計します。</p>
+      </div>
+      <div class="v-card">
+        <span class="v-num">VALUE / 03</span>
+        <div class="v-icon icon-shield"><span></span></div>
+        <h3>WordPress ＋ AWS実装</h3>
+        <p>既存のLightsail環境に最適化した構築を行い、更新のしやすさと表示速度を両立。将来の運用担当者が自走できる管理画面設計にします。</p>
+      </div>
+      <div class="v-card">
+        <span class="v-num">VALUE / 04</span>
+        <div class="v-icon icon-line"><span></span></div>
+        <h3>全ページ レスポンシブ対応</h3>
+        <p>ビジネスマンの情報収集はスマホ比率が高い前提で、全20ページをモバイルファーストで設計。どの端末でも信頼感が伝わるUIにします。</p>
+      </div>
+      <div class="v-card">
+        <span class="v-num">VALUE / 05</span>
+        <div class="v-icon icon-chart"><span></span><span></span><span></span></div>
+        <h3>SEO設計を初期段階から内包</h3>
+        <p>公開後の集客を見据え、構造化・内部リンク・メタ設計を制作段階から組み込みます。作って終わりにしない基盤づくりを行います。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= PROCESS ================= -->
+<section class="process">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="sec-tag">PROCESS</span>
+      <h2 class="sec-title">進め方とスケジュールイメージ</h2>
+      <p class="sec-desc">2027年1月31日の納品に向け、逆算した現実的なスケジュールをご提案します。素材がない前提のため、初期のヒアリング・ブランド設計に十分な時間を確保します。</p>
+    </div>
+
+    <div class="timeline">
+      <div class="t-item">
+        <div class="t-dot">01</div>
+        <div class="t-head"><h3>ヒアリング・要件整理</h3><span class="t-week">Week 1-2</span></div>
+        <p>事業内容・競合・ターゲット・料金プラン構造を整理し、サイトマップとコンテンツ方針を確定します。</p>
+      </div>
+      <div class="t-item">
+        <div class="t-dot">02</div>
+        <div class="t-head"><h3>ロゴ・デザインコンセプト</h3><span class="t-week">Week 3-4</span></div>
+        <p>ロゴ案とトップページデザインを複数案提示。ブランドの核となるトーン＆マナーをここで確定します。</p>
+      </div>
+      <div class="t-item">
+        <div class="t-dot">03</div>
+        <div class="t-head"><h3>全ページデザイン制作</h3><span class="t-week">Week 5-8</span></div>
+        <p>確定したトンマナに沿って20ページ分のデザインを展開。文章・写真の方向性もあわせて協議します。</p>
+      </div>
+      <div class="t-item">
+        <div class="t-dot">04</div>
+        <div class="t-head"><h3>WordPress実装・コーディング</h3><span class="t-week">Week 9-12</span></div>
+        <p>AWS Lightsail環境へ構築。レスポンシブ対応・SEO設定・管理画面のカスタマイズまで実装します。</p>
+      </div>
+      <div class="t-item">
+        <div class="t-dot">05</div>
+        <div class="t-head"><h3>検証・納品</h3><span class="t-week">Week 13-14</span></div>
+        <p>表示確認・動作テスト・修正対応を経て納品。公開後の運用方法についてもご説明します。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= CLOSING ================= -->
+<section class="closing">
+  <div class="wrap">
+    <div class="closing-panel">
+      <h2>電力という"見えない価値"を、<br>見える信頼に変えませんか。</h2>
+      <p>
+        自己紹介・制作実績・お見積もりの詳細は、応募フォームよりお気軽にご相談ください。
+        ㈱エスポワール内山様の電力ブランド立ち上げを、Kairosが構想段階からご一緒いたします。
+      </p>
+      <a href="#" class="cta-btn">Kairosへ相談する →</a>
+      <div class="closing-foot">Kairos ｜ Web制作・システム開発チーム</div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  © Kairos — Proposal for ㈱エスポワール内山
+</footer>
+
+</body>
+</html>
